@@ -1,7 +1,7 @@
 # School Salary Management System
 
 ## Overview
-A C# console application to manage school employees—teachers, administrators, and course managers. Supports adding, editing, removing employees, calculating salaries with bonuses and taxes, and tracking total payroll.
+A C# console application to manage school employees - teachers, administrators, and course managers. Supports adding, editing, removing employees, calculating salaries with bonuses and taxes, and tracking total payroll.
 
 ---
 
