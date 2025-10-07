@@ -6,36 +6,21 @@ using System.Threading.Tasks;
 
 namespace SchoolSalarySystem.EmployeeFolder
 {
-     public enum EmployeePosition 
-     {
-        Teacher,
-        Administrator,
-        Janitor,
-        Counselor,
-        Librarian,
-        Nurse,
-        Coach,
-        ITSupport,
-        CafeteriaStaff,
-        Security
-     }
-
     public enum EmployeeExperienceLevel
     {
         Junior,
         MidLevel,
         Senior
     }
-    public class Employee
+    public class Employee : AbstractClassFolder.EmployeeBase
     {
         public string PersonalNumber { get; private set; }
         public string Name { get; private set; }
         public string Surname { get; private set; }
-        public EmployeePosition Position { get; private set; }
         public decimal BaseSalary { get; private set; }
         public DateTime HireDate { get; private set; }
-        public EmployeeExperienceLevel ExperienceLevel 
-        { 
+        public EmployeeExperienceLevel ExperienceLevel
+        {
             get
             {
                 var yearsOfService = (DateTime.Now - HireDate).TotalDays / 365.25;
@@ -48,14 +33,22 @@ namespace SchoolSalarySystem.EmployeeFolder
             }
         }
 
-        public Employee (string personalNumber, string name, string surname, decimal baseSalary, DateTime hireDate, EmployeePosition position = EmployeePosition.Teacher)
+
+        // Constructor
+        public Employee (string personalNumber, string name, string surname, decimal baseSalary, DateTime hireDate) : base(personalNumber, name, baseSalary)
         {       
             PersonalNumber = personalNumber;
             Name = name;
             Surname = surname;
-            Position = position;
             BaseSalary = baseSalary;
             HireDate = hireDate;
+        }
+
+        // Basic salary calculation (no special bonuses)
+        public override decimal CalculateSalary()
+        {
+            // Generic employees just receive their base salary
+            return BaseSalary;
         }
 
         public void IncreaseSalary(decimal percent)
