@@ -11,16 +11,16 @@ namespace SchoolSalarySystem.AbstractClassFolder
         public string Subject { get; set; }
         public int NumberOfClassesPerWeek { get; set; }
 
-        public Teacher(string personalNumber, string name, decimal baseSalary, string subject, int numberOfClassesPerWeek)
-            : base(personalNumber, name, baseSalary)
+        public Teacher(string personalNumber, string name, string surname, decimal baseSalary, DateTime hireDate, string subject, int numberOfClassesPerWeek)
+            : base(personalNumber, name, surname, baseSalary, hireDate)
         {
             Subject = subject;
             NumberOfClassesPerWeek = numberOfClassesPerWeek;
+            Position = "Teacher";
         }
-        
+
         public override decimal CalculateSalary()
         {
-            // Example rule: base salary + $100 per class per week
             decimal bonus = NumberOfClassesPerWeek * 100;
             return BaseSalary + bonus;
         }

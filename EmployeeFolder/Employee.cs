@@ -42,6 +42,7 @@ namespace SchoolSalarySystem.EmployeeFolder
             Surname = surname;
             BaseSalary = baseSalary;
             HireDate = hireDate;
+            Position = "Generic Employee";
         }
 
         // Basic salary calculation (no special bonuses)

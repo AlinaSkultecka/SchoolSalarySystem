@@ -8,20 +8,23 @@ namespace SchoolSalarySystem.AbstractClassFolder
 {
     public abstract class EmployeeBase
     {
-        // Shared properties
         public string PersonalNumber { get; private set; }
         public string Name { get; private set; }
+        public string Surname { get; private set; }  
+        public DateTime HireDate { get; private set; } 
         public decimal BaseSalary { get; private set; }
+        public string Position { get; protected set; }
 
-        // Constructor
-        public EmployeeBase(string personalNumber, string name, decimal baseSalary)
+        public EmployeeBase(string personalNumber, string name, string surname, decimal baseSalary, DateTime hireDate)
         {
             PersonalNumber = personalNumber;
             Name = name;
+            Surname = surname;
             BaseSalary = baseSalary;
+            HireDate = hireDate;
+            Position = "Generic Employee";
         }
 
-        // Abstract method - must be implemented by derived classes
         public abstract decimal CalculateSalary();
     }
 }

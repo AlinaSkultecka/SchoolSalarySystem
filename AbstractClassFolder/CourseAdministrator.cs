@@ -10,10 +10,11 @@ namespace SchoolSalarySystem.AbstractClassFolder
     {
         public int NumberOfCoursesManaged { get; set; }
         
-        public CourseAdministrator(string personalNumber, string name, decimal baseSalary, int numberOfCoursesManaged)
-            : base(personalNumber, name, baseSalary)
+        public CourseAdministrator(string personalNumber, string name, string surname, decimal baseSalary, DateTime hireDate, int numberOfCoursesManaged)
+            : base(personalNumber, name, surname, baseSalary, hireDate)
         {
             NumberOfCoursesManaged = numberOfCoursesManaged;
+            Position = "CourseAdministrator";
         }
         
         public override decimal CalculateSalary()
